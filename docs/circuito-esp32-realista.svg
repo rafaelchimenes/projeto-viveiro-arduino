@@ -1,0 +1,282 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1300" role="img" aria-labelledby="title description">
+  <title id="title">Ligação dos sensores e relés ao ESP32 do Projeto Viveiro</title>
+  <desc id="description">Diagrama ilustrado com ESP32 DevKit, sensor DHT22, três LDRs, RTC DS3231 ou DS3232 e três módulos de relé, com os GPIOs do sketch.</desc>
+  <defs>
+    <linearGradient id="background" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#eaf0f4"/>
+    </linearGradient>
+    <linearGradient id="pcb" x2="0" y2="1">
+      <stop offset="0" stop-color="#253544"/>
+      <stop offset="1" stop-color="#111e2a"/>
+    </linearGradient>
+    <linearGradient id="module" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9e0e5"/>
+      <stop offset="1" stop-color="#8f9da8"/>
+    </linearGradient>
+    <linearGradient id="bluePcb" x2="0" y2="1">
+      <stop offset="0" stop-color="#2877a8"/>
+      <stop offset="1" stop-color="#135078"/>
+    </linearGradient>
+    <linearGradient id="terminal" x2="0" y2="1">
+      <stop offset="0" stop-color="#65a879"/>
+      <stop offset="1" stop-color="#286a42"/>
+    </linearGradient>
+    <linearGradient id="sensorWhite" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d9e0e3"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4d781"/>
+      <stop offset="1" stop-color="#bb8a2c"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#172a36" flood-opacity=".18"/>
+    </filter>
+    <filter id="smallShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#172a36" flood-opacity=".18"/>
+    </filter>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; }
+      .heading { font-size: 34px; font-weight: 700; }
+      .subheading { font-size: 17px; fill: #5b6b78; }
+      .card { fill: #fff; stroke: #d7e0e6; stroke-width: 2; }
+      .componentTitle { font-size: 18px; font-weight: 700; }
+      .bodyText { font-size: 14px; fill: #526371; }
+      .smallText { font-size: 12px; fill: #62727e; }
+      .pinText { font-size: 14px; font-weight: 700; fill: #f7fafc; }
+      .wireBase { fill: none; stroke: #263746; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; opacity: .7; }
+      .wire { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+      .greenWire { stroke: #38a66b; }
+      .amberWire { stroke: #e4a43b; }
+      .blueWire { stroke: #4789d0; }
+      .violetWire { stroke: #9070c5; }
+      .redWire { stroke: #db514f; }
+      .cyanWire { stroke: #32a9bc; }
+      .orangeWire { stroke: #e17a39; }
+      .magentaWire { stroke: #c65891; }
+      .purpleWire { stroke: #7459b4; }
+      .connector { fill: #e3b84e; stroke: #684f16; stroke-width: 1.5; }
+      .note { fill: #fff7df; stroke: #e6ca78; stroke-width: 2; }
+      .noteText { font-size: 14px; fill: #5c4b20; }
+      .labelPill { fill: #f0f4f7; stroke: #d6e0e6; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1300" fill="url(#background)"/>
+  <text x="70" y="72" class="heading">Projeto Viveiro | ESP32 DevKit</text>
+  <text x="72" y="105" class="subheading">Diagrama de conexão dos sensores, RTC e módulos de relé · conforme main.ino</text>
+
+  <!-- Cabos ficam atrás dos módulos e da placa, como em um diagrama de montagem. -->
+  <g>
+    <path d="M525 300 C555 300 555 350 580 350" class="wireBase"/>
+    <path d="M525 300 C555 300 555 350 580 350" class="wire greenWire"/>
+    <path d="M530 500 C560 500 555 550 580 550" class="wireBase"/>
+    <path d="M530 500 C560 500 555 550 580 550" class="wire amberWire"/>
+    <path d="M530 700 C560 700 555 750 580 750" class="wireBase"/>
+    <path d="M530 700 C560 700 555 750 580 750" class="wire blueWire"/>
+    <path d="M530 900 C560 900 555 950 580 950" class="wireBase"/>
+    <path d="M530 900 C560 900 555 950 580 950" class="wire violetWire"/>
+
+    <path d="M1180 350 C1240 350 1260 300 1330 300" class="wireBase"/>
+    <path d="M1180 350 C1240 350 1260 300 1330 300" class="wire redWire"/>
+    <path d="M1180 420 C1245 420 1265 365 1330 365" class="wireBase"/>
+    <path d="M1180 420 C1245 420 1265 365 1330 365" class="wire cyanWire"/>
+    <path d="M1180 590 H1320" class="wireBase"/>
+    <path d="M1180 590 H1320" class="wire orangeWire"/>
+    <path d="M1180 800 H1320" class="wireBase"/>
+    <path d="M1180 800 H1320" class="wire magentaWire"/>
+    <path d="M1180 1010 H1320" class="wireBase"/>
+    <path d="M1180 1010 H1320" class="wire purpleWire"/>
+  </g>
+
+  <!-- DHT22: corpo ventilado e três conexões identificadas. -->
+  <g filter="url(#shadow)">
+    <rect x="70" y="205" width="455" height="190" rx="18" class="card"/>
+    <text x="96" y="237" class="componentTitle">Temperatura e umidade</text>
+    <rect x="105" y="258" width="128" height="105" rx="15" fill="url(#sensorWhite)" stroke="#aab5bc" stroke-width="2"/>
+    <path d="M125 276h88M125 289h88M125 302h88M125 315h88M125 328h88M125 341h88" stroke="#aab5bc" stroke-width="4" stroke-linecap="round"/>
+    <path d="M130 363v14M158 363v14M186 363v14M214 363v14" stroke="#c49a43" stroke-width="4"/>
+    <text x="270" y="270" class="bodyText">DHT22</text>
+    <text x="270" y="295" class="smallText">VCC → 3V3 · GND → comum</text>
+    <text x="270" y="325" font-size="14" font-weight="700" fill="#278452">DATA → GPIO 4</text>
+    <text x="270" y="352" class="smallText">Pull-up em sensor sem módulo</text>
+    <circle cx="525" cy="300" r="7" fill="#38a66b" stroke="#fff" stroke-width="2"/>
+  </g>
+
+  <!-- LDRs individuais e seus sinais ADC. -->
+  <g filter="url(#shadow)">
+    <rect x="70" y="425" width="460" height="150" rx="18" class="card"/>
+    <text x="96" y="457" class="componentTitle">Câmera 1 | LDR</text>
+    <circle cx="154" cy="510" r="30" fill="url(#gold)" stroke="#8a6727" stroke-width="3"/>
+    <path d="M139 510c8-16 13 16 21 0s13 16 20 0" fill="none" stroke="#6b4c1d" stroke-width="3"/>
+    <path d="M133 538l-10 15M175 538l10 15M122 553h-8M185 553h8" stroke="#9b7a3d" stroke-width="3"/>
+    <path d="M104 480l12 10M110 467l10 5" stroke="#e4a43b" stroke-width="3" stroke-linecap="round"/>
+    <text x="215" y="492" class="bodyText">Divisor resistivo: 3V3 → LDR → nó ADC</text>
+    <text x="215" y="516" class="smallText">Do nó: resistor 10 kΩ → GND comum</text>
+    <rect x="215" y="530" width="135" height="27" rx="13" class="labelPill"/>
+    <text x="282" y="549" text-anchor="middle" font-size="13" font-weight="700" fill="#a16b17">SAÍDA → GPIO 32</text>
+    <circle cx="530" cy="500" r="7" fill="#e4a43b" stroke="#fff" stroke-width="2"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="70" y="625" width="460" height="150" rx="18" class="card"/>
+    <text x="96" y="657" class="componentTitle">Câmera 2 | LDR</text>
+    <circle cx="154" cy="710" r="30" fill="url(#gold)" stroke="#8a6727" stroke-width="3"/>
+    <path d="M139 710c8-16 13 16 21 0s13 16 20 0" fill="none" stroke="#6b4c1d" stroke-width="3"/>
+    <path d="M133 738l-10 15M175 738l10 15M122 753h-8M185 753h8" stroke="#9b7a3d" stroke-width="3"/>
+    <path d="M104 680l12 10M110 667l10 5" stroke="#e4a43b" stroke-width="3" stroke-linecap="round"/>
+    <text x="215" y="692" class="bodyText">Divisor resistivo: 3V3 → LDR → nó ADC</text>
+    <text x="215" y="716" class="smallText">Do nó: resistor 10 kΩ → GND comum</text>
+    <rect x="215" y="730" width="135" height="27" rx="13" class="labelPill"/>
+    <text x="282" y="749" text-anchor="middle" font-size="13" font-weight="700" fill="#2869a8">SAÍDA → GPIO 33</text>
+    <circle cx="530" cy="700" r="7" fill="#4789d0" stroke="#fff" stroke-width="2"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="70" y="825" width="460" height="150" rx="18" class="card"/>
+    <text x="96" y="857" class="componentTitle">Câmera 3 | LDR</text>
+    <circle cx="154" cy="910" r="30" fill="url(#gold)" stroke="#8a6727" stroke-width="3"/>
+    <path d="M139 910c8-16 13 16 21 0s13 16 20 0" fill="none" stroke="#6b4c1d" stroke-width="3"/>
+    <path d="M133 938l-10 15M175 938l10 15M122 953h-8M185 953h8" stroke="#9b7a3d" stroke-width="3"/>
+    <path d="M104 880l12 10M110 867l10 5" stroke="#e4a43b" stroke-width="3" stroke-linecap="round"/>
+    <text x="215" y="892" class="bodyText">Divisor resistivo: 3V3 → LDR → nó ADC</text>
+    <text x="215" y="916" class="smallText">Do nó: resistor 10 kΩ → GND comum</text>
+    <rect x="215" y="930" width="135" height="27" rx="13" class="labelPill"/>
+    <text x="282" y="949" text-anchor="middle" font-size="13" font-weight="700" fill="#7053a8">SAÍDA → GPIO 34</text>
+    <circle cx="530" cy="900" r="7" fill="#9070c5" stroke="#fff" stroke-width="2"/>
+  </g>
+
+  <!-- Placa ESP32 ilustrada com shield, antena, USB e pinos laterais. -->
+  <g filter="url(#shadow)">
+    <rect x="600" y="220" width="560" height="860" rx="28" fill="url(#pcb)" stroke="#0a141c" stroke-width="4"/>
+    <circle cx="630" cy="250" r="9" fill="#dce3e8" stroke="#657581" stroke-width="3"/>
+    <circle cx="1130" cy="250" r="9" fill="#dce3e8" stroke="#657581" stroke-width="3"/>
+    <circle cx="630" cy="1050" r="9" fill="#dce3e8" stroke="#657581" stroke-width="3"/>
+    <circle cx="1130" cy="1050" r="9" fill="#dce3e8" stroke="#657581" stroke-width="3"/>
+    <text x="880" y="263" text-anchor="middle" font-size="21" font-weight="700" fill="#f3f6f8">ESP32 DevKit</text>
+    <text x="880" y="289" text-anchor="middle" font-size="12" fill="#aebbc4">Wi-Fi · ADC 12 bits</text>
+
+    <rect x="755" y="320" width="250" height="112" rx="12" fill="#17232c" stroke="#778792" stroke-width="2"/>
+    <path d="M788 340h184M788 353h184M788 366h184M788 379h184" stroke="#9aa7ad" stroke-width="3" opacity=".8"/>
+    <path d="M820 402h120" stroke="#b3bec4" stroke-width="2"/>
+    <text x="880" y="424" text-anchor="middle" font-size="11" fill="#dce3e7">ANTENA PCB</text>
+
+    <rect x="745" y="475" width="270" height="255" rx="16" fill="url(#module)" stroke="#5d6b74" stroke-width="3"/>
+    <rect x="763" y="492" width="234" height="220" rx="12" fill="#b8c2c8" stroke="#7d8990" stroke-width="2"/>
+    <text x="880" y="565" text-anchor="middle" font-size="20" font-weight="700" fill="#24333c">ESP-WROOM-32</text>
+    <text x="880" y="592" text-anchor="middle" font-size="12" fill="#4a5961">MÓDULO Wi-Fi / Bluetooth</text>
+    <path d="M800 620h160M800 635h160M800 650h160" stroke="#8e9ba2" stroke-width="2"/>
+    <circle cx="775" cy="500" r="4" fill="#64737a"/>
+    <circle cx="985" cy="500" r="4" fill="#64737a"/>
+    <circle cx="775" cy="704" r="4" fill="#64737a"/>
+    <circle cx="985" cy="704" r="4" fill="#64737a"/>
+
+    <rect x="800" y="1015" width="160" height="52" rx="8" fill="url(#module)" stroke="#73818b" stroke-width="3"/>
+    <rect x="845" y="1024" width="70" height="32" rx="5" fill="#26353e"/>
+    <text x="880" y="1000" text-anchor="middle" font-size="11" fill="#bbc6cc">USB</text>
+
+    <!-- Fileiras de pinos e indicações dos GPIOs usados pelo código. -->
+    <g fill="url(#gold)" stroke="#7f6125" stroke-width="1">
+      <rect x="580" y="287" width="20" height="22" rx="3" fill="#db514f"/>
+      <rect x="580" y="317" width="20" height="22" rx="3" fill="#394953"/>
+      <rect x="580" y="337" width="20" height="26" rx="3"/>
+      <rect x="580" y="537" width="20" height="26" rx="3"/>
+      <rect x="580" y="737" width="20" height="26" rx="3"/>
+      <rect x="580" y="937" width="20" height="26" rx="3"/>
+      <rect x="1160" y="337" width="20" height="26" rx="3"/>
+      <rect x="1160" y="407" width="20" height="26" rx="3"/>
+      <rect x="1160" y="577" width="20" height="26" rx="3"/>
+      <rect x="1160" y="787" width="20" height="26" rx="3"/>
+      <rect x="1160" y="997" width="20" height="26" rx="3"/>
+    </g>
+    <g class="pinText">
+      <text x="620" y="303">3V3</text>
+      <text x="620" y="333">GND</text>
+    </g>
+    <g class="pinText">
+      <text x="620" y="355">GPIO 4</text>
+      <text x="620" y="555">GPIO 32</text>
+      <text x="620" y="755">GPIO 33</text>
+      <text x="620" y="955">GPIO 34</text>
+      <text x="1140" y="355" text-anchor="end">GPIO 21</text>
+      <text x="1140" y="425" text-anchor="end">GPIO 22</text>
+      <text x="1140" y="595" text-anchor="end">GPIO 25</text>
+      <text x="1140" y="805" text-anchor="end">GPIO 26</text>
+      <text x="1140" y="1015" text-anchor="end">GPIO 27</text>
+    </g>
+  </g>
+
+  <!-- Breakout do RTC com bateria tipo moeda e chip. -->
+  <g filter="url(#shadow)">
+    <rect x="1330" y="215" width="400" height="235" rx="18" class="card"/>
+    <text x="1360" y="249" class="componentTitle">RTC DS3231 / DS3232</text>
+    <rect x="1380" y="270" width="205" height="145" rx="15" fill="url(#bluePcb)" stroke="#104464" stroke-width="3"/>
+    <circle cx="1412" cy="294" r="6" fill="#f0c64e"/>
+    <circle cx="1553" cy="294" r="6" fill="#f0c64e"/>
+    <circle cx="1412" cy="391" r="6" fill="#f0c64e"/>
+    <circle cx="1553" cy="391" r="6" fill="#f0c64e"/>
+    <circle cx="1482" cy="337" r="48" fill="url(#module)" stroke="#6e7c86" stroke-width="3"/>
+    <circle cx="1482" cy="337" r="37" fill="#dce2e6" stroke="#a0abb1" stroke-width="2"/>
+    <text x="1482" y="342" text-anchor="middle" font-size="11" font-weight="700" fill="#53616a">RTC BACKUP</text>
+    <rect x="1607" y="290" width="78" height="58" rx="7" fill="#28343d" stroke="#10191f" stroke-width="2"/>
+    <text x="1646" y="315" text-anchor="middle" font-size="12" fill="#fff">DS3231</text>
+    <text x="1646" y="334" text-anchor="middle" font-size="10" fill="#cbd5da">RTC</text>
+    <text x="1605" y="378" class="smallText">SDA → GPIO 21</text>
+    <text x="1605" y="400" class="smallText">SCL → GPIO 22</text>
+    <text x="1360" y="435" class="smallText">VCC → 3V3 · GND → comum</text>
+    <circle cx="1330" cy="300" r="7" fill="#db514f" stroke="#fff" stroke-width="2"/>
+    <circle cx="1330" cy="365" r="7" fill="#32a9bc" stroke="#fff" stroke-width="2"/>
+  </g>
+
+  <!-- Módulos de relé com a entrada de controle conectada ao GPIO indicado. -->
+  <g filter="url(#shadow)">
+    <rect x="1320" y="515" width="410" height="150" rx="18" class="card"/>
+    <rect x="1360" y="540" width="215" height="105" rx="10" fill="url(#bluePcb)" stroke="#104464" stroke-width="3"/>
+    <rect x="1390" y="558" width="104" height="68" rx="8" fill="#202c35" stroke="#10191f" stroke-width="3"/>
+    <text x="1442" y="586" text-anchor="middle" font-size="12" font-weight="700" fill="#f4f6f7">RELAY</text>
+    <text x="1442" y="608" text-anchor="middle" font-size="10" fill="#cbd5da">CONTROL</text>
+    <rect x="1510" y="550" width="55" height="34" rx="5" fill="url(#terminal)" stroke="#205439" stroke-width="2"/>
+    <rect x="1510" y="600" width="55" height="34" rx="5" fill="url(#terminal)" stroke="#205439" stroke-width="2"/>
+    <circle cx="1524" cy="567" r="5" fill="#d6e0d9"/><circle cx="1550" cy="567" r="5" fill="#d6e0d9"/>
+    <circle cx="1524" cy="617" r="5" fill="#d6e0d9"/><circle cx="1550" cy="617" r="5" fill="#d6e0d9"/>
+    <text x="1595" y="570" class="componentTitle">Relé 1</text>
+    <text x="1595" y="595" class="bodyText">IN1 ← GPIO 25</text>
+    <text x="1595" y="620" class="smallText">Alimentação conforme módulo</text>
+    <circle cx="1320" cy="590" r="7" fill="#e17a39" stroke="#fff" stroke-width="2"/>
+
+    <rect x="1320" y="725" width="410" height="150" rx="18" class="card"/>
+    <rect x="1360" y="750" width="215" height="105" rx="10" fill="url(#bluePcb)" stroke="#104464" stroke-width="3"/>
+    <rect x="1390" y="768" width="104" height="68" rx="8" fill="#202c35" stroke="#10191f" stroke-width="3"/>
+    <text x="1442" y="796" text-anchor="middle" font-size="12" font-weight="700" fill="#f4f6f7">RELAY</text>
+    <text x="1442" y="818" text-anchor="middle" font-size="10" fill="#cbd5da">CONTROL</text>
+    <rect x="1510" y="760" width="55" height="34" rx="5" fill="url(#terminal)" stroke="#205439" stroke-width="2"/>
+    <rect x="1510" y="810" width="55" height="34" rx="5" fill="url(#terminal)" stroke="#205439" stroke-width="2"/>
+    <circle cx="1524" cy="777" r="5" fill="#d6e0d9"/><circle cx="1550" cy="777" r="5" fill="#d6e0d9"/>
+    <circle cx="1524" cy="827" r="5" fill="#d6e0d9"/><circle cx="1550" cy="827" r="5" fill="#d6e0d9"/>
+    <text x="1595" y="780" class="componentTitle">Relé 2</text>
+    <text x="1595" y="805" class="bodyText">IN2 ← GPIO 26</text>
+    <text x="1595" y="830" class="smallText">Alimentação conforme módulo</text>
+    <circle cx="1320" cy="800" r="7" fill="#c65891" stroke="#fff" stroke-width="2"/>
+
+    <rect x="1320" y="935" width="410" height="150" rx="18" class="card"/>
+    <rect x="1360" y="960" width="215" height="105" rx="10" fill="url(#bluePcb)" stroke="#104464" stroke-width="3"/>
+    <rect x="1390" y="978" width="104" height="68" rx="8" fill="#202c35" stroke="#10191f" stroke-width="3"/>
+    <text x="1442" y="1006" text-anchor="middle" font-size="12" font-weight="700" fill="#f4f6f7">RELAY</text>
+    <text x="1442" y="1028" text-anchor="middle" font-size="10" fill="#cbd5da">CONTROL</text>
+    <rect x="1510" y="970" width="55" height="34" rx="5" fill="url(#terminal)" stroke="#205439" stroke-width="2"/>
+    <rect x="1510" y="1020" width="55" height="34" rx="5" fill="url(#terminal)" stroke="#205439" stroke-width="2"/>
+    <circle cx="1524" cy="987" r="5" fill="#d6e0d9"/><circle cx="1550" cy="987" r="5" fill="#d6e0d9"/>
+    <circle cx="1524" cy="1037" r="5" fill="#d6e0d9"/><circle cx="1550" cy="1037" r="5" fill="#d6e0d9"/>
+    <text x="1595" y="990" class="componentTitle">Relé 3</text>
+    <text x="1595" y="1015" class="bodyText">IN3 ← GPIO 27</text>
+    <text x="1595" y="1040" class="smallText">Alimentação conforme módulo</text>
+    <circle cx="1320" cy="1010" r="7" fill="#7459b4" stroke="#fff" stroke-width="2"/>
+  </g>
+
+  <rect x="70" y="1125" width="1660" height="105" rx="16" class="note"/>
+  <text x="98" y="1160" class="noteText" font-weight="700">Atenção à montagem:</text>
+  <text x="255" y="1160" class="noteText">os GPIOs do ESP32 aceitam no máximo 3,3 V. Use GND comum para ESP32 e sensores.</text>
+  <text x="98" y="1190" class="noteText">O divisor de cada LDR é uma sugestão com resistor de 10 kΩ. Confirme a pinagem e a tensão exigida pelo seu módulo de relé.</text>
+  <text x="98" y="1215" class="noteText">Não conecte bobinas ou cargas diretamente aos GPIOs; use módulos/driver apropriados e alimentação externa para as cargas.</text>
+</svg>

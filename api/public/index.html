@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#163b2a">
+    <title>Painel do Viveiro</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">MONITORAMENTO AMBIENTAL</p>
+        <h1>Painel do Viveiro</h1>
+      </div>
+      <div class="toolbar">
+        <label for="period">Período</label>
+        <select id="period">
+          <option value="1">Últimas 24 horas</option>
+          <option value="7">Últimos 7 dias</option>
+          <option value="30">Últimos 30 dias</option>
+          <option value="all">Todos os dados carregados</option>
+        </select>
+        <button id="refresh" type="button">Atualizar</button>
+        <a class="download-button" href="/api/leituras.csv">Baixar tabela CSV</a>
+      </div>
+    </header>
+
+    <main>
+      <p id="status" class="status" role="status">Carregando leituras…</p>
+
+      <section class="summary" aria-label="Resumo das leituras">
+        <article class="metric">
+          <span>Registros no período</span>
+          <strong id="record-count">—</strong>
+        </article>
+        <article class="metric">
+          <span>Temperatura média</span>
+          <strong id="average-temperature">—</strong>
+        </article>
+        <article class="metric">
+          <span>Umidade média</span>
+          <strong id="average-humidity">—</strong>
+        </article>
+        <article class="metric">
+          <span>Luminosidade ADC média</span>
+          <strong id="average-light">—</strong>
+        </article>
+      </section>
+
+      <section class="charts" aria-label="Gráficos das leituras">
+        <article class="panel">
+          <h2>Temperatura</h2>
+          <div id="temperature-chart" class="chart"></div>
+        </article>
+        <article class="panel">
+          <h2>Umidade</h2>
+          <div id="humidity-chart" class="chart"></div>
+        </article>
+        <article class="panel chart-wide">
+          <h2>Luminosidade por câmera</h2>
+          <div id="light-chart" class="chart"></div>
+        </article>
+      </section>
+
+      <section class="panel history">
+        <div class="section-heading">
+          <div>
+            <h2>Leituras recentes</h2>
+            <p>Valores de luminosidade na escala ADC do ESP32 (0–4095).</p>
+          </div>
+          <span id="loaded-count" class="loaded-count"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data/hora do RTC</th>
+                <th>Recebido</th>
+                <th>Temperatura</th>
+                <th>Umidade</th>
+                <th>Câmera 1 (GPIO 32)</th>
+                <th>Câmera 2 (GPIO 33)</th>
+                <th>Câmera 3 (GPIO 34)</th>
+              </tr>
+            </thead>
+            <tbody id="readings-table"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <footer>Projeto Viveiro · dados recebidos pela API local</footer>
+  </body>
+</html>

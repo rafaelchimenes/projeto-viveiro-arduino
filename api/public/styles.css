@@ -1,0 +1,304 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #17231c;
+  background: #f3f6f2;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px max(24px, calc((100% - 1200px) / 2));
+  color: #fff;
+  background: #163b2a;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: #b7d6be;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: clamp(1.6rem, 3vw, 2rem);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toolbar label {
+  font-size: 0.9rem;
+}
+
+select,
+button,
+.download-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  border: 1px solid #d5ded6;
+  border-radius: 8px;
+  padding: 0 12px;
+  font: inherit;
+}
+
+.download-button,
+button {
+  border-color: #b8d5be;
+  color: #163b2a;
+  background: #e6f3e8;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.download-button {
+  text-decoration: none;
+}
+
+.download-button:hover,
+button:hover {
+  background: #fff;
+}
+
+main {
+  width: min(1200px, calc(100% - 40px));
+  margin: 24px auto 48px;
+}
+
+.status {
+  min-height: 24px;
+  margin-bottom: 16px;
+  color: #506258;
+  font-size: 0.9rem;
+}
+
+.status.error {
+  color: #a12b25;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.metric,
+.panel {
+  border: 1px solid #e0e7e0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(22 59 42 / 4%);
+}
+
+.metric {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+}
+
+.metric span {
+  color: #617067;
+  font-size: 0.85rem;
+}
+
+.metric strong {
+  font-size: 1.55rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.panel {
+  min-width: 0;
+  padding: 18px;
+}
+
+.panel h2 {
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+}
+
+.chart-wide {
+  grid-column: 1 / -1;
+}
+
+.chart {
+  min-height: 250px;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: 250px;
+  overflow: visible;
+}
+
+.chart-empty {
+  display: grid;
+  min-height: 250px;
+  place-items: center;
+  color: #718078;
+  font-size: 0.9rem;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  color: #526057;
+  font-size: 0.82rem;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.history {
+  padding-bottom: 10px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.section-heading p {
+  margin-bottom: 16px;
+  color: #68766d;
+  font-size: 0.85rem;
+}
+
+.loaded-count {
+  color: #68766d;
+  font-size: 0.82rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  font-size: 0.86rem;
+}
+
+th,
+td {
+  padding: 11px 12px;
+  border-bottom: 1px solid #edf0ed;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+th {
+  color: #536258;
+  background: #f7f9f7;
+  font-size: 0.78rem;
+}
+
+tbody tr:hover {
+  background: #f8fbf8;
+}
+
+.empty-row {
+  padding: 28px;
+  color: #68766d;
+  text-align: center;
+}
+
+footer {
+  padding: 20px;
+  color: #69766d;
+  text-align: center;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 800px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 22px 20px;
+  }
+
+  .toolbar {
+    flex-wrap: wrap;
+  }
+
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .toolbar select,
+  .toolbar button,
+  .toolbar .download-button {
+    width: 100%;
+  }
+
+  .charts {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-wide {
+    grid-column: auto;
+  }
+
+  .summary {
+    gap: 10px;
+  }
+
+  .metric {
+    padding: 14px;
+  }
+
+  .metric strong {
+    font-size: 1.25rem;
+  }
+}
